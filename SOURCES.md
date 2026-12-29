@@ -24,6 +24,6 @@ Copyright 2026 n22l.
 
 Original software is licensed under [Apache 2.0](LICENSE). Documentation and fictional inputs are licensed under [CC BY 4.0](LICENSE-docs). Preserve attribution and license notices, link to the source and license, and indicate modifications. Both license texts are retained unchanged. Linked projects retain their own authorship and terms; no external software source is redistributed here and no affiliation or endorsement is implied.
 
-## AI assistance
+## Interpreting the recorded trial
 
-AI tools assisted with drafting, editing and preparing these teaching materials. Executed checks, source inspection and observed model output are identified separately. The captured trial response is preserved as an observation, including its errors; it is not advice to use its filter for real decisions.
+Executed checks, source inspection and observed model output are identified separately. The captured trial response is preserved as an observation, including its errors; it is not advice to use its filter for real decisions.

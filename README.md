@@ -54,6 +54,6 @@ The first damaged input gives 3 and the second gives 6,002 mg·h/L instead of 8.
 
 ## Scope, credit and licenses
 
-The examples cannot approve a model, establish bioequivalence or guide dosing. The 0-3 h example does not estimate exposure beyond that window. See [sources and scope](SOURCES.md) for attribution, conditional medical-review boundaries and AI assistance.
+The examples cannot approve a model, establish bioequivalence or guide dosing. The 0-3 h example does not estimate exposure beyond that window. See [sources and scope](SOURCES.md) for attribution and the scope of medical review.
 
-Copyright 2026 n22l. Software uses [Apache 2.0](LICENSE); documentation and fictional inputs use [CC BY 4.0](LICENSE-docs). AI tools helped draft and edit these materials. Credit contributors, link to the source and license, and indicate changes. External materials retain their terms; no external source code is bundled and no affiliation is implied.
+Copyright 2026 n22l. Software uses [Apache 2.0](LICENSE); documentation and fictional inputs use [CC BY 4.0](LICENSE-docs). Credit contributors, link to the source and license, and indicate changes. External materials retain their terms; no external source code is bundled and no affiliation is implied.
