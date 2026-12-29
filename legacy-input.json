@@ -1,0 +1,19 @@
+[
+  {
+    "run": "N1",
+    "minimization_successful": true,
+    "warnings": []
+  },
+  {
+    "run": "M1",
+    "minimization_successful": true,
+    "warnings": []
+  },
+  {
+    "run": "M2",
+    "minimization_successful": false,
+    "warnings": [
+      "W1"
+    ]
+  }
+]

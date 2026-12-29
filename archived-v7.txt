@@ -1,0 +1,37 @@
+"""Teaching format only. No external packages or model calls."""
+import json
+from pathlib import Path
+import argparse
+
+def table(records):
+    rows = {}
+    for item in records:
+        key = item['run']
+        if not isinstance(key, str) or not key.strip() or key in rows:
+            raise ValueError('Expected unique nonempty run names')
+        flag = item['minimization_successful']
+        messages = item['warnings']
+        if flag is not None and type(flag) is not bool:
+            raise ValueError('Expected true, false or null')
+        if messages is not None and not isinstance(messages, list):
+            raise ValueError('Expected a list or null')
+        status = {True:'yes',False:'no',None:'unknown'}[flag]
+        count = 'unknown' if messages is None else str(len(messages))
+        rows[key] = (status, count)
+    return rows
+
+def report(path, focus=False):
+    rows = table(json.loads(Path(path).read_text(encoding='utf8')))
+    lines = ['| Run | Minimization successful | Warning count |','|---|---|---|']
+    for key, (status, count) in sorted(rows.items()):
+        if focus and (status,count) == ('yes','0'):
+            continue
+        lines.append(f'| {key} | {status} | {count} |')
+    return '\n'.join(lines)
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description='Print a Markdown review table')
+    parser.add_argument('source')
+    parser.add_argument('--focus',action='store_true',help='omit only yes with zero warnings')
+    args=parser.parse_args()
+    print(report(args.source,args.focus))

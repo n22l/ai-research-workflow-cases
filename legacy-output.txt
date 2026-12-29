@@ -1,0 +1,3 @@
+| Run | Minimization successful | Warning count |
+|---|---|---|
+| M2 | no | 1 |

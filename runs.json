@@ -1,0 +1,5 @@
+[
+ {"id":"N1","reader":"nlmixr","version":"2.4.0","minimization_successful":true,"warnings":[]},
+ {"id":"M1","reader":"NONMEM","version":"2.4.0","minimization_successful":true,"warnings":[],"warning_messages":["Example message"],"covstep_successful":false},
+ {"id":"M2","reader":"NONMEM","version":"2.4.0","minimization_successful":false,"warnings":["W1"],"warning_messages":[],"covstep_successful":null}
+]
