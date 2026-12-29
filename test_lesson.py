@@ -35,3 +35,56 @@ class Course(unittest.TestCase):
         self.assertEqual(auc([(0,4,'mg/L'),(1,0,'mg/L')],'lin_up_log_down'),2)
     def test_invalid_method(self):
         with self.assertRaises(ValueError):auc(example,'unknown')
+
+    def test_printed_run_inventory(self):
+        import subprocess
+        import sys
+        from lesson import ROOT
+        output = subprocess.check_output(
+            [sys.executable, '-B', str(ROOT / 'lesson.py')], text=True)
+        lines = output.splitlines()
+        self.assertCountEqual([line.split()[0] for line in lines
+                               if not line.startswith(('AUC ', 'Linear-up/'))],
+                              ['N1', 'M1', 'M2'])
+        self.assertIn('N1 Check original log', output)
+        self.assertIn('M1 covstep_successful false', output)
+        self.assertIn('M2 minimization_successful false', output)
+
+    def test_unknown_fields_remain_unknown(self):
+        for key in ('minimization_successful', 'covstep_successful',
+                    'warnings', 'warning_messages'):
+            row = runs()[1]
+            for value in (None, 'unknown'):
+                row[key] = value
+                self.assertIn(key + ' unknown', describe(row))
+            del row[key]
+            self.assertIn(key + ' unknown', describe(row))
+
+    def test_no_flags_still_requires_review(self):
+        row = dict(runs()[1], covstep_successful=True, warning_messages=[])
+        self.assertIn('review source and applicability', describe(row))
+        self.assertIn('outside', describe(dict(row, reader='other')))
+
+    def test_invalid_samples(self):
+        for bad in (-1, None, True, float('inf'), float('nan')):
+            for t, c in [(bad, 4), (1, bad)]:
+                with self.assertRaises(ValueError):
+                    auc([example[0], (t, c, 'mg/L')])
+        for data in ([], example[:1]):
+            with self.assertRaises(ValueError):
+                auc(data)
+
+    def test_first_hour_and_mixed_units(self):
+        for method in ('linear', 'lin_up_log_down'):
+            self.assertEqual(auc(example[:2], method), 2)
+            mixed = [example[2], (1, 4000, 'ug/L'), example[0]]
+            self.assertAlmostEqual(auc(mixed, method), auc(example, method))
+
+    def test_input_corruption_needs_external_evidence(self):
+        # These are consequences of bad input, never acceptable reference AUCs.
+        missing = [example[0], example[2]]
+        mislabeled = [example[0], (1, 4000, 'mg/L'), example[2]]
+        self.assertEqual(auc(missing), 3)
+        self.assertEqual(auc(mislabeled), 6002)
+        self.assertNotEqual([p[0] for p in missing], [0, 1, 3])
+        self.assertNotEqual(mislabeled[1], (1, 4000, 'ug/L'))
